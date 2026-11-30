@@ -1,0 +1,26 @@
+# Evidencia: CRUD de hoteles (commit 10)
+# Fecha: Mon Nov 30 08:37:35 -05 2026
+
+## GET /hoteles -> 200 (lista)
+HTTP 200
+## GET /hoteles/1 -> 200
+HTTP 200
+## GET /hoteles/9999 -> 404
+HTTP 404
+
+## POST /hoteles valido -> 201
+HTTP/1.1 201 
+{"anfitrionId":1,"certificado":null,"ciudad":"Cali","descripcion":"Creado por test","direccion":"Calle 1","estado":"Activo","id":6,"inspectorId":null,"nombre":"Hotel de Prueba"}
+nuevo id = 6
+
+## POST /hoteles con anfitrion inexistente -> 409 (FK)
+HTTP/1.1 409 
+{"error":"insert or update on table \"hotel\" violates foreign key constraint \"hotel_anfitrion_id_fkey\""}
+## PUT /hoteles/6 -> 200
+HTTP 200
+## PUT /hoteles/9999 -> 404
+HTTP 404
+## DELETE /hoteles/6 -> 204
+HTTP 204
+## DELETE /hoteles/9999 -> 404
+HTTP 404

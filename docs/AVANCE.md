@@ -27,7 +27,7 @@ de entorno).
 - [x] 7. `feat(api): reservas de solo lectura y llamadas a sp_registrar_reserva, sp_registrar_pago y sp_cancelar_reserva`
 - [x] 8. `feat(api): POST /reservas/reservar-y-pagar como transacción única (R8)`
 - [x] 9. `feat(api): POST /resenas y GET /reservas/{id}/historial`
-- [ ] 10. `feat(api): CRUD de hoteles`
+- [x] 10. `feat(api): CRUD de hoteles`
 - [ ] 11. `feat(api): CRUD de metodos-pago`
 - [ ] 12. `feat(api): CRUD de comodidades`
 - [ ] 13. `feat(api): CRUD de tarifas`
