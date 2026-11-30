@@ -43,6 +43,16 @@ public class ReservaController {
         return repo.findAll();
     }
 
+    /**
+     * Vista v_reservas_detalle (R6). Admite ?estado= para filtrar por estado
+     * de la reserva (Pendiente, Confirmada, Cancelada, Finalizada).
+     */
+    @GetMapping("/detalle")
+    public List<Map<String, Object>> detalle(
+            @RequestParam(value = "estado", required = false) String estado) {
+        return repo.detalle(estado);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Reserva> buscar(@PathVariable("id") int id) {
         return repo.findById(id)

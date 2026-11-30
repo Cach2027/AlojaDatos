@@ -1,0 +1,15 @@
+# Evidencia: GET /reservas/detalle sobre la vista v_reservas_detalle (commit 16)
+# Fecha: Mon Nov 30 08:57:49 -05 2026
+
+## GET /reservas/detalle -> 200, total filas:
+      20
+## Primera fila:
+[{"reserva_id":1,"huesped":"María Torres","hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":101,"tipo_habitacion":"Suite Junior","fecha_inicio":"2026-03-01T05:00:00.000Z","fecha_fin":"2026-03-05T05:00:00.000Z","noches":4,"subtotal":1000000.00,"estado_reserva":"Finalizada","estado_pago":"Pagado"}
+
+## GET /reservas/detalle?estado=Cancelada -> solo canceladas:
+"estado_reserva":"Cancelada"
+Filas canceladas:
+       5
+
+## GET /reservas/detalle?estado=Finalizada -> solo finalizadas:
+"estado_reserva":"Finalizada"

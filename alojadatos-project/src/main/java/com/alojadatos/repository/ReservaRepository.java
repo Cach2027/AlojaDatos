@@ -20,7 +20,6 @@ public class ReservaRepository {
     public ReservaRepository(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
-
     private static final String COLUMNAS =
             "id, huesped_id, fecha_inicio, fecha_fin, estado";
 
@@ -61,6 +60,20 @@ public class ReservaRepository {
                  WHERE reserva_id = ?
                  ORDER BY fecha_hora, id
                 """, reservaId);
+    }
+
+    /**
+     * Lee la vista v_reservas_detalle (una fila por habitación reservada, con
+     * huésped, hotel, noches, subtotal y estado del último pago). Si se pasa
+     * un estado, filtra por estado_reserva; si es null, devuelve todas.
+     */
+    public List<Map<String, Object>> detalle(String estado) {
+        if (estado == null || estado.isBlank()) {
+            return jdbc.queryForList("SELECT * FROM v_reservas_detalle ORDER BY reserva_id");
+        }
+        return jdbc.queryForList(
+                "SELECT * FROM v_reservas_detalle WHERE estado_reserva = ? ORDER BY reserva_id",
+                estado);
     }
 
     // ── CREATE / UPDATE / DELETE directos: NO se exponen ──────────────

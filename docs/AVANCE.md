@@ -3,7 +3,7 @@
 Proyecto final, Bases de Datos Avanzadas. Integrantes: Carlos Andrés Celis Herrera y
 Nicolás Romero Rodríguez.
 
-**Última acción / siguiente paso:** terminados los commits 1-9. Siguiente: commit 10 (CRUD de hoteles).
+**Última acción / siguiente paso:** terminada la fase 1 (API, commits 6-16). Siguiente: commit 17 (interfaz web).
 de entorno).
 
 ## Entorno verificado
@@ -33,7 +33,7 @@ de entorno).
 - [x] 13. `feat(api): CRUD de tarifas`
 - [x] 14. `feat(api): CRUD de tickets`
 - [x] 15. `feat(api): GET /habitaciones/disponibles con subconsulta NOT EXISTS`
-- [ ] 16. `feat(api): GET /reservas/detalle sobre la vista v_reservas_detalle`
+- [x] 16. `feat(api): GET /reservas/detalle sobre la vista v_reservas_detalle`
 
 ### Fase 2 — Interfaz
 - [ ] 17. `feat(ui): página base y tabla de reservas desde la vista`
