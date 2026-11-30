@@ -90,4 +90,20 @@ public class ReservaRepository {
                 "CALL sp_cancelar_reserva(?, ?, NULL::numeric, NULL::numeric)",
                 reservaId, huespedId);
     }
+
+    // ── CASO PRINCIPAL (R8): reservar y pagar en una sola transacción ──
+
+    /**
+     * CALL sp_reservar_y_pagar: registra la reserva y el pago como una única
+     * transacción (todo o nada). Si el pago falla, la reserva del paso 1 se
+     * deshace. Tiene dos INOUT (p_reserva_id, p_pago_id) que vuelven como una
+     * fila; se devuelve ese mapa.
+     */
+    public Map<String, Object> reservarYPagar(int huespedId, int hotelId, int numeroHabitacion,
+                                              LocalDate inicio, LocalDate fin,
+                                              int numeroHuespedes, int metodoPagoId) {
+        return jdbc.queryForMap(
+                "CALL sp_reservar_y_pagar(?, ?, ?, ?, ?, ?, ?, NULL::int, NULL::int)",
+                huespedId, hotelId, numeroHabitacion, inicio, fin, numeroHuespedes, metodoPagoId);
+    }
 }

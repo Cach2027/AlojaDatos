@@ -1,0 +1,27 @@
+# Evidencia: POST /reservas/reservar-y-pagar (R8) y rollback (commit 8)
+# Fecha: Mon Nov 30 08:26:49 -05 2026 · Base recién recreada (20/20/20/12) + metodo_pago inactivo id 6 (Cheque)
+
+## Paso 1. Conteo inicial
+ r  | i  | p  | h  
+----+----+----+----
+ 20 | 20 | 20 | 12
+(1 row)
+
+## Paso 2. reservar-y-pagar con método INACTIVO (6) -> 400 con el mensaje del procedimiento
+$ curl -i -X POST /reservas/reservar-y-pagar -d @body_inactivo.json
+HTTP/1.1 400 
+{"error":"El método de pago 6 está inactivo"}
+## Paso 3. Conteo tras el fallo: IDÉNTICO (reserva del paso 1 del procedimiento deshecha)
+ r  | i  | p  | h  
+----+----+----+----
+ 20 | 20 | 20 | 12
+(1 row)
+
+## Paso 4. reservar-y-pagar con método ACTIVO (1) -> 201 y los conteos suben (+1 +1 +1 +3)
+$ curl -i -X POST /reservas/reservar-y-pagar -d @body_activo.json
+HTTP/1.1 201 
+{"reservaId":22,"pagoId":21} r  | i  | p  | h  
+----+----+----+----
+ 21 | 21 | 21 | 15
+(1 row)
+

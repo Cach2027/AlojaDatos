@@ -88,4 +88,26 @@ public class ReservaController {
                 "penalidad",      salida.get("p_penalidad"),
                 "montoReembolso", salida.get("p_monto_reembolso")));
     }
+
+    // ── CASO PRINCIPAL (R8) ─────────────────────────────────────────────
+
+    /** Cuerpo del POST /reservas/reservar-y-pagar. */
+    public record SolicitudReservarYPagar(int huespedId, int hotelId, int numeroHabitacion,
+                                          LocalDate fechaInicio, LocalDate fechaFin,
+                                          int numeroHuespedes, int metodoPagoId) { }
+
+    /**
+     * Reservar y pagar en una sola transacción con sp_reservar_y_pagar → 201 / 400.
+     * Si el pago falla, la reserva no queda registrada (rollback dentro del
+     * procedimiento). Devuelve el id de la reserva y el del pago creados.
+     */
+    @PostMapping("/reservar-y-pagar")
+    public ResponseEntity<Map<String, Object>> reservarYPagar(@RequestBody SolicitudReservarYPagar s) {
+        Map<String, Object> salida = repo.reservarYPagar(s.huespedId(), s.hotelId(),
+                s.numeroHabitacion(), s.fechaInicio(), s.fechaFin(),
+                s.numeroHuespedes(), s.metodoPagoId());
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                "reservaId", salida.get("p_reserva_id"),
+                "pagoId",    salida.get("p_pago_id")));
+    }
 }
