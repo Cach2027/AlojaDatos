@@ -3,8 +3,9 @@
 Proyecto final, Bases de Datos Avanzadas. Integrantes: Carlos Andrés Celis Herrera y
 Nicolás Romero Rodríguez.
 
-**Última acción / siguiente paso:** iniciando el plan de commits. Siguiente: commit 1
-(estructura del repositorio y `.gitignore`).
+**Última acción / siguiente paso:** terminados los commits 1-5 (fase 0, SQL).
+Siguiente: commit 6 (arreglar ManejadorErrores y application.properties con variables
+de entorno).
 
 ## Entorno verificado
 - Java 24, Maven wrapper (`./mvnw`) funciona; el proyecto compila.
@@ -16,11 +17,11 @@ Nicolás Romero Rodríguez.
 ## Plan de commits (quien los hace: el agente, salvo los marcados [HUMANO])
 
 ### Fase 0 — Repositorio
-- [ ] 1. `chore: estructura inicial del repositorio y .gitignore`
-- [ ] 2. `feat(sql): scripts de creación y datos (01_create.sql y 02_datos.sql), movidos a sql/`
-- [ ] 3. `feat(sql): procedimientos, triggers, vista, índices y caso principal sp_reservar_y_pagar (03)`
-- [ ] 4. `feat(sql): script sql/reset_db.sh que recrea la base y carga 01→02→03`
-- [ ] 5. `test(sql): 04_pruebas.sql con pruebas de procedimientos, triggers y rollback`
+- [x] 1. `chore: estructura inicial del repositorio y .gitignore`
+- [x] 2. `feat(sql): scripts de creación y datos (01_create.sql y 02_datos.sql), movidos a sql/`
+- [x] 3. `feat(sql): procedimientos, triggers, vista, índices y caso principal sp_reservar_y_pagar (03)`
+- [x] 4. `feat(sql): script sql/reset_db.sh que recrea la base y carga 01→02→03`
+- [x] 5. `test(sql): 04_pruebas.sql con pruebas de procedimientos, triggers y rollback`
 
 ### Fase 1 — API
 - [ ] 6. `fix(api): ManejadorErrores devuelve 409 por restricciones y 400 por RAISE EXCEPTION`

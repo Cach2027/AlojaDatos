@@ -1,0 +1,25 @@
+# Evidencia: ejecución de sql/04_pruebas.sql sobre base recién recreada
+# Comando: psql -U postgres -d alojadatos_dev -f sql/04_pruebas.sql
+# Fecha: Mon Nov 30 08:00:43 -05 2026
+
+psql:sql/04_pruebas.sql:42: NOTICE:  OK 1.1: CHECK rechazó capacidad = 0
+psql:sql/04_pruebas.sql:52: NOTICE:  OK 1.2: FK rechazó anfitrion_id inexistente
+psql:sql/04_pruebas.sql:62: NOTICE:  OK 1.3: UNIQUE rechazó email duplicado
+psql:sql/04_pruebas.sql:72: NOTICE:  OK 1.4: CHECK exigió solución para estado Cerrado
+psql:sql/04_pruebas.sql:129: NOTICE:  OK 2.1: reserva registrada (id=21)
+psql:sql/04_pruebas.sql:129: NOTICE:  OK 2.2: pago registrado (id=21) y reserva Confirmada
+psql:sql/04_pruebas.sql:129: NOTICE:  OK 2.3: rechazó el segundo pago (La reserva 21 no admite pagos: su estado es "Confirmada" y debe ser "Pendiente").
+psql:sql/04_pruebas.sql:129: NOTICE:  OK 2.4: reserva Cancelada, penalidad=0.00 reembolso=750000.00
+psql:sql/04_pruebas.sql:145: NOTICE:  OK 3.1: trigger BEFORE rechazó reseña (No se puede calificar la reserva 3: su estado es "Pendiente" y debe ser "Finalizada").
+psql:sql/04_pruebas.sql:162: NOTICE:  OK 3.2: trigger AFTER exigió responsable (No se definió el usuario responsable del cambio de estado (use set_config('app.usuario_id', '<id>', true))).
+psql:sql/04_pruebas.sql:185: NOTICE:  OK 3.3: el cambio de estado quedó auditado (historial +1)
+psql:sql/04_pruebas.sql:258: NOTICE:  OK 4.1: rechazó el pago con método inactivo (El método de pago 6 está inactivo).
+psql:sql/04_pruebas.sql:258: NOTICE:  OK 4.2: rollback correcto. Conteos iguales (r=20 i=20 p=20 h=12)
+psql:sql/04_pruebas.sql:258: NOTICE:  OK 4.3: caso exitoso. +1 reserva, +1 incluye, +1 pago, +3 historial
+
+# Conteos finales (base intacta: las pruebas revierten lo que insertan):
+ reservas | pagos | historial | metodos 
+----------+-------+-----------+---------
+       20 |    20 |        12 |       5
+(1 row)
+
