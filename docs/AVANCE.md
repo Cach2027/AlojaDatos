@@ -3,7 +3,7 @@
 Proyecto final, Bases de Datos Avanzadas. Integrantes: Carlos Andrés Celis Herrera y
 Nicolás Romero Rodríguez.
 
-**Última acción / siguiente paso:** terminada la fase 1 (API, commits 6-16). Siguiente: commit 17 (interfaz web).
+**Última acción / siguiente paso:** terminadas las fases 1 y 2 (commits 6-19). Siguiente: commit 20 (docs de la transacción y evidencia).
 de entorno).
 
 ## Entorno verificado
@@ -38,7 +38,7 @@ de entorno).
 ### Fase 2 — Interfaz
 - [x] 17. `feat(ui): página base y tabla de reservas desde la vista`
 - [x] 18. `feat(ui): formulario de reservar y pagar que muestra el error exacto de la API`
-- [ ] 19. `feat(ui): buscador de habitaciones disponibles y cancelación de reserva`
+- [x] 19. `feat(ui): buscador de habitaciones disponibles y cancelación de reserva`
 
 ### Fase 3 — Evidencia y documentación
 - [ ] 20. `docs: evidencia real del rollback del caso principal`

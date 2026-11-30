@@ -1,0 +1,13 @@
+# Evidencia: buscador de disponibles y cancelación (commit 19)
+# Fecha: Mon Nov 30 09:07:11 -05 2026
+## index.html tiene secciones form-buscar y form-cancelar: 2
+## app.js tiene buscarDisponibles y cancelarReserva (2 defs + 2 listeners = 4): 4
+
+## Buscador: GET /habitaciones/disponibles (lo que llama form-buscar)
+[{"hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":101,"tipo":"Suite Junior","capacidad":2,"precio_base":250000.00},{"hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":102,"tipo":"Doble Estándar","capacidad":3,"precio_base":320000.00}]
+## Cancelación: creo reserva 21 y la cancelo (lo que hace form-cancelar)
+POST /reservas/21/cancelar {huespedId:5} ->
+HTTP/1.1 200 
+{"penalidad":0.00,"montoReembolso":840000.00}
+## Cancelar con huésped equivocado -> 400 con el error que la UI muestra
+{"error":"La reserva 1 no pertenece al huésped 999"}

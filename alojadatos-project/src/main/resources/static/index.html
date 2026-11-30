@@ -68,6 +68,55 @@
             </form>
             <p id="reservar-mensaje" class="mensaje"></p>
         </section>
+
+        <!-- 3. Buscador de habitaciones disponibles -->
+        <section id="seccion-buscar">
+            <h2>Buscar habitaciones disponibles</h2>
+            <form id="form-buscar">
+                <label>Fecha de entrada
+                    <input type="date" name="inicio" required>
+                </label>
+                <label>Fecha de salida
+                    <input type="date" name="fin" required>
+                </label>
+                <label>Número de huéspedes
+                    <input type="number" name="huespedes" value="1" min="1" required>
+                </label>
+                <label>Ciudad (opcional)
+                    <input type="text" name="ciudad" placeholder="Bogotá, Medellín...">
+                </label>
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="buscar-mensaje" class="mensaje"></p>
+            <table id="tabla-disponibles">
+                <thead>
+                    <tr>
+                        <th>Hotel</th>
+                        <th>Ciudad</th>
+                        <th>Hab.</th>
+                        <th>Tipo</th>
+                        <th>Capacidad</th>
+                        <th>Precio base</th>
+                    </tr>
+                </thead>
+                <tbody><!-- lo llena app.js --></tbody>
+            </table>
+        </section>
+
+        <!-- 4. Cancelar una reserva -->
+        <section id="seccion-cancelar">
+            <h2>Cancelar una reserva</h2>
+            <form id="form-cancelar">
+                <label>Reserva (id)
+                    <input type="number" name="reservaId" required>
+                </label>
+                <label>Huésped que cancela (id)
+                    <input type="number" name="huespedId" required>
+                </label>
+                <button type="submit">Cancelar</button>
+            </form>
+            <p id="cancelar-mensaje" class="mensaje"></p>
+        </section>
     </main>
 
     <script src="app.js"></script>
