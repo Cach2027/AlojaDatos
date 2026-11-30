@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Variables de entorno y configuración local (contienen secretos)
+.env
+application-local.properties
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Maven (el build vive en alojadatos-project/target, ya ignorado por su propio .gitignore)
+target/
