@@ -28,7 +28,7 @@ de entorno).
 - [x] 8. `feat(api): POST /reservas/reservar-y-pagar como transacción única (R8)`
 - [x] 9. `feat(api): POST /resenas y GET /reservas/{id}/historial`
 - [x] 10. `feat(api): CRUD de hoteles`
-- [ ] 11. `feat(api): CRUD de metodos-pago`
+- [x] 11. `feat(api): CRUD de metodos-pago`
 - [ ] 12. `feat(api): CRUD de comodidades`
 - [ ] 13. `feat(api): CRUD de tarifas`
 - [ ] 14. `feat(api): CRUD de tickets`

@@ -1,0 +1,20 @@
+# Evidencia: CRUD de metodos-pago (commit 11)
+# Fecha: Mon Nov 30 08:47:18 -05 2026
+## GET /metodos-pago -> 200
+HTTP 200
+## GET /metodos-pago/1 -> 200
+HTTP 200
+## GET /metodos-pago/9999 -> 404
+HTTP 404
+## POST /metodos-pago (activo=false) -> 201
+HTTP/1.1 201 
+{"activo":false,"descripcion":"Pago con cheque","id":6,"nombre":"Cheque"}
+## POST /metodos-pago sin activo -> 201 y activo=true por defecto
+{"activo":true
+"nombre":"Cripto"}
+## PUT /metodos-pago/6 -> 200
+HTTP 200
+## DELETE /metodos-pago/6 -> 204
+HTTP 204
+## DELETE /metodos-pago/9999 -> 404
+HTTP 404
