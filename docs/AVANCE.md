@@ -42,7 +42,7 @@ de entorno).
 
 ### Fase 3 — Evidencia y documentación
 - [x] 20. `docs: evidencia real del rollback del caso principal`
-- [ ] 21. `docs: 10 casos de uso con actor y descripción`
+- [x] 21. `docs: 10 casos de uso con actor y descripción`
 - [ ] 22. `docs: diagrama entidad-relación en Mermaid con cardinalidades`
 - [ ] 23. `docs: README completo`
 - [ ] 24. `docs: EXPLICACION.md, guía de estudio para la sustentación`
