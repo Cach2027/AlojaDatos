@@ -1,0 +1,19 @@
+# Evidencia: CRUD de tarifas (commit 13)
+# Fecha: Mon Nov 30 08:48:52 -05 2026
+## GET /tarifas -> 200
+HTTP 200
+## GET /tarifas/1 -> 200
+HTTP 200
+## GET /tarifas/9999 -> 404
+HTTP 404
+## POST /tarifas valida -> 201
+HTTP/1.1 201 
+{"fechaFin":"2026-12-31","fechaInicio":"2026-07-01","hotelId":1,"id":6,"numeroHabitacion":101,"precioNoche":275000.00}
+## POST /tarifas con habitacion inexistente -> 409 (FK)
+HTTP/1.1 409 
+{"error":"insert or update on table \"tarifa\" violates foreign key constraint \"tarifa_hotel_id_numero_habitacion_fkey\""}## PUT /tarifas/6 -> 200
+HTTP 200
+## DELETE /tarifas/6 -> 204
+HTTP 204
+## DELETE /tarifas/9999 -> 404
+HTTP 404
