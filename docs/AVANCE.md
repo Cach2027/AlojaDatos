@@ -3,7 +3,7 @@
 Proyecto final, Bases de Datos Avanzadas. Integrantes: Carlos Andrés Celis Herrera y
 Nicolás Romero Rodríguez.
 
-**Última acción / siguiente paso:** terminadas las fases 1 y 2 (commits 6-19). Siguiente: commit 20 (docs de la transacción y evidencia).
+**Última acción / siguiente paso:** TODOS los commits 1-25 del agente completados. Faltan solo los commits [HUMANO] de Nicolás y Carlos.
 de entorno).
 
 ## Entorno verificado
@@ -46,7 +46,7 @@ de entorno).
 - [x] 22. `docs: diagrama entidad-relación en Mermaid con cardinalidades`
 - [x] 23. `docs: README completo`
 - [x] 24. `docs: EXPLICACION.md, guía de estudio para la sustentación`
-- [ ] 25. `chore: verificación final desde base vacía y ajustes`
+- [x] 25. `chore: verificación final desde base vacía y ajustes`
 
 ## Commits reservados a los estudiantes (NO los hace el agente)
 - [ ] **[HUMANO-Nicolás]** Revisar/reescribir `docs/01_descripcion.md` y completar nombres y roles en el README.
@@ -57,3 +57,33 @@ de entorno).
 
 ## Quién hizo qué
 (Se completa al final, sin atribuir commits que no haya hecho cada quien.)
+
+Todos los commits 1–25 del plan los hizo el **agente de programación** bajo la
+identidad git ya configurada (Carlos Andrés Celis Herrera, `cacelish@...`),
+porque la sesión se trabajó en el computador de Carlos. Son commits reales,
+sin `--author` ni suplantación.
+
+Quedan **reservados a los estudiantes** (aún sin hacer, cada uno en su propia
+máquina y con su propia identidad git):
+
+- **[HUMANO-Nicolás]** Revisar y reescribir con sus palabras
+  `docs/01_descripcion.md` (hay un borrador) y completar nombres y roles en el
+  README.
+- **[HUMANO-Nicolás]** Instalar y ejecutar el proyecto desde cero siguiendo el
+  README y corregir los pasos que fallen.
+- **[HUMANO-Nicolás]** Una mejora pequeña de la interfaz (p. ej. filtro por
+  estado en la tabla de reservas usando `GET /reservas/detalle?estado=`).
+- **[HUMANO-Carlos]** Revisar la evidencia del rollback y ajustar
+  `docs/04_transaccion.md`.
+- **[HUMANO-Carlos]** Cualquier ajuste tras la revisión cruzada.
+
+> Importante para la rúbrica: la entrega exige commits reales de **ambos**
+> integrantes. Nicolás debe hacer al menos los commits marcados arriba desde su
+> propia cuenta antes de la entrega.
+
+## Estado de verificación final (commit 25)
+- `sql/reset_db.sh`: recrea la base y carga 01→02→03 sin errores (20/20/20/12), repetible.
+- `sql/04_pruebas.sql`: 14 checks OK, 0 FALLOs; la base queda intacta.
+- `./mvnw clean compile`: OK.
+- Smoke test de todos los endpoints clave: 200/201/409 esperados (ver
+  `docs/evidencia/16_verificacion_final.txt`).

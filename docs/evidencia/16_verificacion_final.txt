@@ -1,0 +1,20 @@
+# Evidencia: verificación final desde base vacía (commit 25)
+# Fecha: Mon Nov 30 09:29:09 -05 2026
+# Base recreada con sql/reset_db.sh; 04_pruebas.sql = 14 checks OK, 0 FALLOs; compilación limpia OK.
+
+## Smoke test de endpoints clave (API recién arrancada):
+GET  /                           -> 200
+GET  /reservas                   -> 200
+GET  /reservas/detalle           -> 200
+GET  /reservas/1/historial       -> 200
+GET  /hoteles                    -> 200
+GET  /metodos-pago               -> 200
+GET  /comodidades                -> 200
+GET  /tarifas                    -> 200
+GET  /tickets                    -> 200
+GET  /habitaciones/disponibles   -> 200
+
+## Caso principal (método activo) -> 201:
+{"reservaId":21,"pagoId":21}
+## Error de restricción -> 409:
+{"error":"insert or update on table \"hotel\" violates foreign key constraint \"hotel_anfitrion_id_fkey\""}
