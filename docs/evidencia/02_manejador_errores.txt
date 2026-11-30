@@ -1,0 +1,16 @@
+# Evidencia: ManejadorErrores devuelve 409 y 400 (commit 6)
+# Fecha: Mon Nov 30 08:06:36 -05 2026
+
+## GET /reservas -> 200
+HTTP 200
+
+## GET /reservas/999 -> 404
+HTTP 404
+
+## POST /reservas con huesped inexistente -> 409 (antes era 500)
+$ curl -i -X POST /reservas -d {"huespedId":99999,...}
+HTTP/1.1 409 
+{"error":"insert or update on table \"reserva\" violates foreign key constraint \"reserva_huesped_id_fkey\""}
+## POST /reservas/registrar con fecha pasada -> 400 (RAISE EXCEPTION P0001)
+HTTP/1.1 400 
+{"error":"La fecha de inicio (2020-01-01) no puede estar en el pasado"}
