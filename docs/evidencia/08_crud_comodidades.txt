@@ -1,0 +1,17 @@
+# Evidencia: CRUD de comodidades (commit 12)
+# Fecha: Mon Nov 30 08:48:18 -05 2026
+## GET /comodidades -> 200
+HTTP 200
+## GET /comodidades/1 -> 200
+HTTP 200
+## GET /comodidades/9999 -> 404
+HTTP 404
+## POST /comodidades -> 201
+HTTP/1.1 201 
+{"descripcion":"Piscina climatizada","id":6}
+## PUT /comodidades/6 -> 200
+HTTP 200
+## DELETE /comodidades/6 -> 204
+HTTP 204
+## DELETE /comodidades/9999 -> 404
+HTTP 404

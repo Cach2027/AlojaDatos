@@ -29,7 +29,7 @@ de entorno).
 - [x] 9. `feat(api): POST /resenas y GET /reservas/{id}/historial`
 - [x] 10. `feat(api): CRUD de hoteles`
 - [x] 11. `feat(api): CRUD de metodos-pago`
-- [ ] 12. `feat(api): CRUD de comodidades`
+- [x] 12. `feat(api): CRUD de comodidades`
 - [ ] 13. `feat(api): CRUD de tarifas`
 - [ ] 14. `feat(api): CRUD de tickets`
 - [ ] 15. `feat(api): GET /habitaciones/disponibles con subconsulta NOT EXISTS`
