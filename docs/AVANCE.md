@@ -31,7 +31,7 @@ de entorno).
 - [x] 11. `feat(api): CRUD de metodos-pago`
 - [x] 12. `feat(api): CRUD de comodidades`
 - [x] 13. `feat(api): CRUD de tarifas`
-- [ ] 14. `feat(api): CRUD de tickets`
+- [x] 14. `feat(api): CRUD de tickets`
 - [ ] 15. `feat(api): GET /habitaciones/disponibles con subconsulta NOT EXISTS`
 - [ ] 16. `feat(api): GET /reservas/detalle sobre la vista v_reservas_detalle`
 

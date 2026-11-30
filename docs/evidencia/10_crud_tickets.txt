@@ -1,0 +1,21 @@
+# Evidencia: CRUD de tickets (commit 14)
+# Fecha: Mon Nov 30 08:50:25 -05 2026
+## GET /tickets -> 200
+HTTP 200
+## GET /tickets/1 -> 200
+HTTP 200
+## GET /tickets/9999 -> 404
+HTTP 404
+## POST /tickets abierto (sin soporte opcional posible) -> 201
+HTTP/1.1 201 
+{"descripcion":"Consulta sobre factura","estado":"Abierto","id":6,"reservaId":1,"solucion":null,"soporteId":11}
+## POST /tickets CERRADO sin solucion -> 409 (CHECK RN-15)
+HTTP/1.1 409 
+{"error":"new row for relation \"ticket\" violates check constraint \"ticket_check\""}## POST /tickets CERRADO con solucion -> 201
+HTTP 201
+## PUT /tickets/6 -> 200
+HTTP 200
+## DELETE /tickets/6 -> 204
+HTTP 204
+## DELETE /tickets/9999 -> 404
+HTTP 404
