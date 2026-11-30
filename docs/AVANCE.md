@@ -45,7 +45,7 @@ de entorno).
 - [x] 21. `docs: 10 casos de uso con actor y descripción`
 - [x] 22. `docs: diagrama entidad-relación en Mermaid con cardinalidades`
 - [x] 23. `docs: README completo`
-- [ ] 24. `docs: EXPLICACION.md, guía de estudio para la sustentación`
+- [x] 24. `docs: EXPLICACION.md, guía de estudio para la sustentación`
 - [ ] 25. `chore: verificación final desde base vacía y ajustes`
 
 ## Commits reservados a los estudiantes (NO los hace el agente)
