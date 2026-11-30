@@ -41,7 +41,7 @@ de entorno).
 - [x] 19. `feat(ui): buscador de habitaciones disponibles y cancelación de reserva`
 
 ### Fase 3 — Evidencia y documentación
-- [ ] 20. `docs: evidencia real del rollback del caso principal`
+- [x] 20. `docs: evidencia real del rollback del caso principal`
 - [ ] 21. `docs: 10 casos de uso con actor y descripción`
 - [ ] 22. `docs: diagrama entidad-relación en Mermaid con cardinalidades`
 - [ ] 23. `docs: README completo`
