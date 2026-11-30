@@ -6,18 +6,25 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Endpoints REST de "reservas":
- *   GET    /reservas               → lista todas          200
- *   GET    /reservas/{id}          → una por id           200 · 404
- *   POST   /reservas      + JSON   → crea                 201 · 409
- *   PUT    /reservas/{id} + JSON   → actualiza            200 · 404 · 409
- *   DELETE /reservas/{id}          → elimina              204 · 404
- *   POST   /reservas/registrar     → reto (procedimiento) 201 · 400
+ * Endpoints REST de "reservas".
+ *
+ * La reserva es la entidad principal y su estado solo cambia a través de
+ * procedimientos (regla de los triggers de auditoría, sección 5.3 del
+ * contrato): por eso NO hay POST/PUT/DELETE directos sobre reserva. La
+ * creación y los cambios de estado pasan por sp_registrar_reserva,
+ * sp_registrar_pago y sp_cancelar_reserva.
+ *
+ *   GET  /reservas               → lista todas             200
+ *   GET  /reservas/{id}          → una por id              200 · 404
+ *   POST /reservas/registrar     → CALL sp_registrar_reserva   201 · 400
+ *   POST /reservas/{id}/pagar    → CALL sp_registrar_pago      201 · 400
+ *   POST /reservas/{id}/cancelar → CALL sp_cancelar_reserva    200 · 400
  */
 @RestController
 @RequestMapping("/reservas")
@@ -28,6 +35,8 @@ public class ReservaController {
     public ReservaController(ReservaRepository repo) {
         this.repo = repo;
     }
+
+    // ── LECTURA ────────────────────────────────────────────────────────
 
     @GetMapping
     public List<Reserva> listar() {
@@ -41,37 +50,42 @@ public class ReservaController {
                    .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping
-    public ResponseEntity<Reserva> crear(@RequestBody Reserva reserva) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(repo.save(reserva));
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Void> actualizar(@PathVariable("id") int id,
-                                           @RequestBody Reserva reserva) {
-        return repo.update(id, reserva)
-                ? ResponseEntity.ok().build()
-                : ResponseEntity.notFound().build();
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable("id") int id) {
-        return repo.delete(id)
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.notFound().build();
-    }
-
-    // ── RETO ───────────────────────────────────────────────────────────
+    // ── PROCEDIMIENTOS (único camino para crear/cambiar estado) ─────────
 
     /** Cuerpo del POST /reservas/registrar (record: no es una tabla). */
     public record SolicitudReserva(int huespedId, int hotelId, int numeroHabitacion,
                                    LocalDate fechaInicio, LocalDate fechaFin,
                                    int numeroHuespedes) { }
 
+    /** Registra una reserva con sp_registrar_reserva → 201 / 400. */
     @PostMapping("/registrar")
     public ResponseEntity<Map<String, Integer>> registrar(@RequestBody SolicitudReserva s) {
         Integer id = repo.registrarConProcedimiento(s.huespedId(), s.hotelId(),
                 s.numeroHabitacion(), s.fechaInicio(), s.fechaFin(), s.numeroHuespedes());
-        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", id));
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("reservaId", id));
+    }
+
+    /** Cuerpo del POST /reservas/{id}/pagar. */
+    public record SolicitudPago(int metodoPagoId, BigDecimal monto) { }
+
+    /** Registra el pago con sp_registrar_pago (reserva pasa a Confirmada) → 201 / 400. */
+    @PostMapping("/{id}/pagar")
+    public ResponseEntity<Map<String, Integer>> pagar(@PathVariable("id") int id,
+                                                      @RequestBody SolicitudPago s) {
+        Integer pagoId = repo.registrarPago(id, s.metodoPagoId(), s.monto());
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("pagoId", pagoId));
+    }
+
+    /** Cuerpo del POST /reservas/{id}/cancelar. */
+    public record SolicitudCancelacion(int huespedId) { }
+
+    /** Cancela con sp_cancelar_reserva; devuelve penalidad y reembolso → 200 / 400. */
+    @PostMapping("/{id}/cancelar")
+    public ResponseEntity<Map<String, Object>> cancelar(@PathVariable("id") int id,
+                                                        @RequestBody SolicitudCancelacion s) {
+        Map<String, Object> salida = repo.cancelarReserva(id, s.huespedId());
+        return ResponseEntity.ok(Map.of(
+                "penalidad",      salida.get("p_penalidad"),
+                "montoReembolso", salida.get("p_monto_reembolso")));
     }
 }

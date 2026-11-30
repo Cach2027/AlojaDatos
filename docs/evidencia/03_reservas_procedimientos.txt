@@ -1,0 +1,17 @@
+# Evidencia: reservas read-only + sp_registrar_reserva / sp_registrar_pago / sp_cancelar_reserva (commit 7)
+# Fecha: Mon Nov 30 08:18:28 -05 2026 · Base recién recreada
+
+## 1. POST /reservas/registrar -> 201
+HTTP/1.1 201 
+{"reservaId":22}
+
+## 2. POST /reservas/22/pagar con monto correcto (750000.00) -> 201, reserva Confirmada
+HTTP/1.1 201 
+{"pagoId":22}Estado tras pagar:
+{"estado":"Confirmada","fechaFin":"2026-12-23","fechaInicio":"2026-12-20","huespedId":4,"id":22}
+## 3. POST /reservas/22/pagar otra vez -> 400 (ya no está Pendiente)
+HTTP/1.1 400 
+{"error":"La reserva 22 no admite pagos: su estado es \"Confirmada\" y debe ser \"Pendiente\""}
+## 4. POST /reservas/22/cancelar -> 200 (penalidad y reembolso)
+HTTP/1.1 200 
+{"penalidad":0.00,"montoReembolso":750000.00}

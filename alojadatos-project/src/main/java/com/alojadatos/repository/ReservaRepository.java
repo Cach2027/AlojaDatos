@@ -3,26 +3,22 @@ package com.alojadatos.repository;
 import com.alojadatos.model.Reserva;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
-/** CRUD de la tabla "reserva" con JdbcTemplate: aquí vive TODO el SQL. */
+/** Acceso a la tabla "reserva" con JdbcTemplate: aquí vive TODO el SQL. */
 @Repository
 public class ReservaRepository {
 
     private final JdbcTemplate jdbc;
-    private final NamedParameterJdbcTemplate namedJdbc;
 
-    public ReservaRepository(JdbcTemplate jdbc, NamedParameterJdbcTemplate namedJdbc) {
+    public ReservaRepository(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
-        this.namedJdbc = namedJdbc;
     }
 
     private static final String COLUMNAS =
@@ -51,55 +47,11 @@ public class ReservaRepository {
                    .findFirst();
     }
 
-    // ── CREATE ─────────────────────────────────────────────────────────
-
-    /** INSERT y devuelve la reserva con el id que generó PostgreSQL. */
-    public Reserva save(Reserva reserva) {
-        // Si no envían estado, se usa el mismo valor por defecto de la tabla
-        if (reserva.getEstado() == null) {
-            reserva.setEstado("Pendiente");
-        }
-        String sql = """
-                INSERT INTO reserva (huesped_id, fecha_inicio, fecha_fin, estado)
-                VALUES (:huespedId, :fechaInicio, :fechaFin, :estado)
-                """;
-        MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("huespedId",   reserva.getHuespedId())
-                .addValue("fechaInicio", reserva.getFechaInicio())
-                .addValue("fechaFin",    reserva.getFechaFin())
-                .addValue("estado",      reserva.getEstado());
-
-        KeyHolder keyHolder = new GeneratedKeyHolder();
-        namedJdbc.update(sql, params, keyHolder, new String[]{"id"});
-        reserva.setId(keyHolder.getKey().intValue());
-        return reserva;
-    }
-
-    // ── UPDATE ─────────────────────────────────────────────────────────
-
-    /** true si actualizó una fila; false si el id no existe. */
-    public boolean update(int id, Reserva reserva) {
-        String sql = """
-                UPDATE reserva
-                   SET huesped_id = :huespedId, fecha_inicio = :fechaInicio,
-                       fecha_fin = :fechaFin, estado = :estado
-                 WHERE id = :id
-                """;
-        MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("huespedId",   reserva.getHuespedId())
-                .addValue("fechaInicio", reserva.getFechaInicio())
-                .addValue("fechaFin",    reserva.getFechaFin())
-                .addValue("estado",      reserva.getEstado())
-                .addValue("id",          id);
-        return namedJdbc.update(sql, params) > 0;
-    }
-
-    // ── DELETE ─────────────────────────────────────────────────────────
-
-    /** true si borró una fila; false si el id no existe. */
-    public boolean delete(int id) {
-        return jdbc.update("DELETE FROM reserva WHERE id = ?", id) > 0;
-    }
+    // ── CREATE / UPDATE / DELETE directos: NO se exponen ──────────────
+    // La reserva solo se crea y cambia de estado por procedimientos
+    // (sp_registrar_reserva, sp_registrar_pago, sp_cancelar_reserva). Un
+    // INSERT/UPDATE directo sobre reserva dispararía el trigger de auditoría,
+    // que exige app.usuario_id, así que no tiene sentido ofrecerlos aquí.
 
     // ── RETO: procedimiento almacenado (solo si cargaron el 03) ───────
 
@@ -114,5 +66,28 @@ public class ReservaRepository {
                 "CALL sp_registrar_reserva(?, ?, ?, ?, ?, ?, NULL::int)",
                 Integer.class,
                 huespedId, hotelId, numeroHabitacion, inicio, fin, numeroHuespedes);
+    }
+
+    // ── PROCEDIMIENTOS DE PAGO Y CANCELACIÓN ───────────────────────────
+
+    /**
+     * CALL sp_registrar_pago: registra el pago y pasa la reserva a 'Confirmada'.
+     * El INOUT p_pago_id vuelve como una fila; se devuelve ese id.
+     */
+    public Integer registrarPago(int reservaId, int metodoPagoId, BigDecimal monto) {
+        Map<String, Object> fila = jdbc.queryForMap(
+                "CALL sp_registrar_pago(?, ?, ?, NULL::int)",
+                reservaId, metodoPagoId, monto);
+        return (Integer) fila.get("p_pago_id");
+    }
+
+    /**
+     * CALL sp_cancelar_reserva: cancela y, si estaba pagada, genera el reembolso.
+     * Devuelve los dos INOUT (penalidad y monto del reembolso) en un mapa.
+     */
+    public Map<String, Object> cancelarReserva(int reservaId, int huespedId) {
+        return jdbc.queryForMap(
+                "CALL sp_cancelar_reserva(?, ?, NULL::numeric, NULL::numeric)",
+                reservaId, huespedId);
     }
 }
