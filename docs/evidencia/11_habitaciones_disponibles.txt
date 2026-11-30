@@ -1,0 +1,13 @@
+# Evidencia: GET /habitaciones/disponibles con subconsulta NOT EXISTS (commit 15)
+# Fecha: Mon Nov 30 08:54:33 -05 2026
+
+## Todas libres en sept 2026 (sin reservas activas ni bloqueos), huespedes=1
+[{"hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":101,"tipo":"Suite Junior","capacidad":2,"precio_base":250000.00},{"hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":102,"tipo":"Doble Estándar","capacidad":3,"precio_base":320000.00},{"hotel_id":2,"hotel":"Hotel Dann Carlton Medellín","ciudad":"Medellín","numero_habitacion":201,"tipo":"Habitación Ejecutiva","capacidad":2,"precio_base":280000.00},{"hotel_id":3,"hotel":"Hotel Charleston Santa Marta","ciudad":"Santa Marta","numero_habitacion":301,"tipo":"Vista al Mar","capacidad":4,"precio_base":450000.00},{"hotel_id":4,"hotel":"Hotel San Fernando Plaza","ciudad":"Medellín","numero_habitacion":401,"tipo":"Habitación Simple","capacidad":1,"precio_base":180000.00}]
+## Filtro opcional ciudad=Medellín
+[{"hotel_id":2,"hotel":"Hotel Dann Carlton Medellín","ciudad":"Medellín","numero_habitacion":201,"tipo":"Habitación Ejecutiva","capacidad":2,"precio_base":280000.00},{"hotel_id":4,"hotel":"Hotel San Fernando Plaza","ciudad":"Medellín","numero_habitacion":401,"tipo":"Habitación Simple","capacidad":1,"precio_base":180000.00}]
+## huespedes=4 -> solo capacidad suficiente (hab 301)
+[{"hotel_id":3,"hotel":"Hotel Charleston Santa Marta","ciudad":"Santa Marta","numero_habitacion":301,"tipo":"Vista al Mar","capacidad":4,"precio_base":450000.00}]
+## Bloqueo: 101 bloqueada 2026-03-10..03-12 -> en Bogotá solo sale 102
+[{"hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":102,"tipo":"Doble Estándar","capacidad":3,"precio_base":320000.00}]
+## Reserva activa: hab 102 (hotel 1) Confirmada 2026-05-12..05-15 -> en Bogotá solo sale 101
+[{"hotel_id":1,"hotel":"Hotel Estelar Bogotá","ciudad":"Bogotá","numero_habitacion":101,"tipo":"Suite Junior","capacidad":2,"precio_base":250000.00}]
