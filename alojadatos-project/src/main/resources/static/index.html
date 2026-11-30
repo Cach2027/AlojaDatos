@@ -37,6 +37,37 @@
                 <tbody><!-- lo llena app.js --></tbody>
             </table>
         </section>
+
+        <!-- 2. Caso principal: reservar y pagar -->
+        <section id="seccion-reservar">
+            <h2>Reservar y pagar</h2>
+            <p>Crea la reserva y el pago en una sola transacción.</p>
+            <form id="form-reservar">
+                <label>Huésped (id)
+                    <input type="number" name="huespedId" value="4" required>
+                </label>
+                <label>Hotel (id)
+                    <input type="number" name="hotelId" value="1" required>
+                </label>
+                <label>Número de habitación
+                    <input type="number" name="numeroHabitacion" value="101" required>
+                </label>
+                <label>Fecha de entrada
+                    <input type="date" name="fechaInicio" required>
+                </label>
+                <label>Fecha de salida
+                    <input type="date" name="fechaFin" required>
+                </label>
+                <label>Número de huéspedes
+                    <input type="number" name="numeroHuespedes" value="2" min="1" required>
+                </label>
+                <label>Método de pago (id)
+                    <input type="number" name="metodoPagoId" value="1" required>
+                </label>
+                <button type="submit">Reservar y pagar</button>
+            </form>
+            <p id="reservar-mensaje" class="mensaje"></p>
+        </section>
     </main>
 
     <script src="app.js"></script>

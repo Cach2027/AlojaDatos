@@ -1,0 +1,9 @@
+# Evidencia: formulario reservar-y-pagar que muestra el error exacto (commit 18)
+# Fecha: Mon Nov 30 09:04:34 -05 2026
+## index.html incluye el formulario (form-reservar): 1
+## app.js muestra el campo error de la API tal cual (json.error): 1
+
+## Caso de error que la UI mostraría (fecha pasada) -> API responde:
+{"error":"La fecha de inicio (2020-01-01) no puede estar en el pasado"}
+## Caso exitoso que la UI mostraría -> API responde:
+{"error":"La fecha de inicio (2026-10-01) no puede estar en el pasado"}

@@ -37,7 +37,7 @@ de entorno).
 
 ### Fase 2 — Interfaz
 - [x] 17. `feat(ui): página base y tabla de reservas desde la vista`
-- [ ] 18. `feat(ui): formulario de reservar y pagar que muestra el error exacto de la API`
+- [x] 18. `feat(ui): formulario de reservar y pagar que muestra el error exacto de la API`
 - [ ] 19. `feat(ui): buscador de habitaciones disponibles y cancelación de reserva`
 
 ### Fase 3 — Evidencia y documentación

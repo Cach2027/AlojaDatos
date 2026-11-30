@@ -46,8 +46,50 @@ async function cargarReservas() {
     }
 }
 
+// ── Caso principal: reservar y pagar ──────────────────────────────────
+async function reservarYPagar(evento) {
+    evento.preventDefault();
+    const mensaje = document.getElementById("reservar-mensaje");
+    mensaje.textContent = "Enviando...";
+    mensaje.className = "mensaje";
+
+    // Arma el cuerpo JSON a partir del formulario.
+    const datos = new FormData(evento.target);
+    const cuerpo = {
+        huespedId:        Number(datos.get("huespedId")),
+        hotelId:          Number(datos.get("hotelId")),
+        numeroHabitacion: Number(datos.get("numeroHabitacion")),
+        fechaInicio:      datos.get("fechaInicio"),
+        fechaFin:         datos.get("fechaFin"),
+        numeroHuespedes:  Number(datos.get("numeroHuespedes")),
+        metodoPagoId:     Number(datos.get("metodoPagoId"))
+    };
+
+    try {
+        const resp = await fetch("/reservas/reservar-y-pagar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cuerpo)
+        });
+        const json = await resp.json();
+        if (resp.ok) {
+            mensaje.textContent = `Reserva ${json.reservaId} creada y pagada (pago ${json.pagoId}).`;
+            mensaje.className = "mensaje ok";
+            cargarReservas();   // refresca la tabla
+        } else {
+            // Muestra el campo "error" que devuelve la API, tal cual.
+            mensaje.textContent = json.error ?? ("Error HTTP " + resp.status);
+            mensaje.className = "mensaje error";
+        }
+    } catch (e) {
+        mensaje.textContent = "No se pudo conectar con la API: " + e.message;
+        mensaje.className = "mensaje error";
+    }
+}
+
 // ── Arranque ──────────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("btn-refrescar").addEventListener("click", cargarReservas);
+    document.getElementById("form-reservar").addEventListener("submit", reservarYPagar);
     cargarReservas();
 });
