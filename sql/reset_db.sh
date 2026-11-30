@@ -14,19 +14,38 @@
 #   DB_PORT      puerto                    (5432)
 #   PGPASSWORD   contraseña (requerida si el servidor la pide)
 #
+# Las toma del archivo .env de la raíz del repo si existe (lo que ya esté
+# exportado en la terminal tiene prioridad sobre el .env).
+#
 # Uso:
-#   PGPASSWORD=postgres ./sql/reset_db.sh
+#   ./sql/reset_db.sh                         (lee .env)
+#   PGPASSWORD=xxx ./sql/reset_db.sh          (sin .env)
 #   DB_NAME=otra_base PGPASSWORD=xxx ./sql/reset_db.sh
 # =====================================================================
 set -euo pipefail
+
+# Carpeta donde está este script (los .sql están junto a él)
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Carga el .env de la raíz del repo (sql/ está un nivel abajo de la raíz).
+# No pisa variables que ya vengan exportadas desde la terminal.
+ENV_FILE="$DIR/../.env"
+if [ -f "$ENV_FILE" ]; then
+  while IFS='=' read -r clave valor; do
+    # Ignora comentarios y líneas vacías
+    case "$clave" in ''|\#*) continue;; esac
+    clave="$(printf '%s' "$clave" | tr -d '[:space:]')"
+    # Solo define la variable si no viene ya del entorno
+    if [ -z "${!clave:-}" ]; then
+      export "$clave=$valor"
+    fi
+  done < "$ENV_FILE"
+fi
 
 DB_NAME="${DB_NAME:-alojadatos_dev}"
 DB_USER="${DB_USER:-postgres}"
 DB_HOST="${DB_HOST:-localhost}"
 DB_PORT="${DB_PORT:-5432}"
-
-# Carpeta donde está este script (los .sql están junto a él)
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Localiza psql: primero el del PATH, si no, rutas típicas de macOS.
 PSQL="$(command -v psql || true)"

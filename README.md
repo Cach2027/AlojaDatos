@@ -44,15 +44,17 @@ Spring Boot + JdbcTemplate, más una interfaz web estática.
 
 ### 1. Crear la base y cargar los scripts
 
+Primero crea el `.env` (ver paso 2); `reset_db.sh` lee de ahí la contraseña.
 Los scripts deben ejecutarse **en orden** `01 → 02 → 03`. El script
 `sql/reset_db.sh` recrea la base y los carga en orden:
 
 ```bash
-PGPASSWORD=tu_clave ./sql/reset_db.sh
+./sql/reset_db.sh
 ```
 
-Variables opcionales: `DB_NAME` (por defecto `alojadatos_dev`), `DB_USER`
-(`postgres`), `DB_HOST` (`localhost`), `DB_PORT` (`5432`).
+Toma `DB_NAME` (por defecto `alojadatos_dev`), `DB_USER` (`postgres`),
+`DB_HOST` (`localhost`), `DB_PORT` (`5432`) y `PGPASSWORD` del `.env`. También
+puedes pasarlas a mano: `PGPASSWORD=tu_clave ./sql/reset_db.sh`.
 
 A mano, el orden es:
 
@@ -73,25 +75,33 @@ Pruebas de la capa SQL (opcional):
 psql -d alojadatos_dev -f sql/04_pruebas.sql
 ```
 
-### 2. Variables de entorno de la API
+### 2. Variables de entorno (archivo `.env`)
 
-La contraseña nunca va en el repositorio. La API lee tres variables:
+La contraseña nunca va en el repositorio. Las variables viven en un archivo
+`.env` en la raíz, que **no se sube** (está en `.gitignore`). Créalo copiando
+la plantilla y pon tu contraseña real:
 
 ```bash
-export DB_URL="jdbc:postgresql://localhost:5432/alojadatos_dev"
-export DB_USER="postgres"
-export DB_PASSWORD="tu_clave"
+cp .env.example .env
+# edita .env y cambia DB_PASSWORD (y PGPASSWORD) por tu contraseña
 ```
 
-`DB_URL` y `DB_USER` tienen valores por defecto en `application.properties`;
-`DB_PASSWORD` no.
+El `.env` define `DB_URL`, `DB_USER`, `DB_PASSWORD` (que lee la API) y
+`DB_NAME`, `DB_HOST`, `DB_PORT`, `PGPASSWORD` (que lee `sql/reset_db.sh`).
+Tanto `reset_db.sh` como `run.sh` cargan el `.env` automáticamente, así que no
+hay que exportar nada a mano. Lo que ya esté exportado en la terminal tiene
+prioridad sobre el `.env`.
 
 ### 3. Arrancar la API y la interfaz
 
+Con el `.env` creado, desde la raíz:
+
 ```bash
-cd alojadatos-project
-./mvnw spring-boot:run
+./run.sh
 ```
+
+`run.sh` carga el `.env` y arranca Spring Boot. (Equivale a exportar las
+variables y ejecutar `cd alojadatos-project && ./mvnw spring-boot:run`.)
 
 La API queda en `http://localhost:8080`. La interfaz se abre en la misma URL
 (`http://localhost:8080/`), servida por el mismo Spring.
