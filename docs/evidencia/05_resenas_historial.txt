@@ -1,0 +1,14 @@
+# Evidencia: POST /resenas (trigger BEFORE) y GET /reservas/{id}/historial (commit 9)
+# Fecha: Mon Nov 30 08:31:22 -05 2026 · Base recién recreada
+
+## 1. POST /resenas sobre reserva 4 (Finalizada, sin reseña) -> 201
+HTTP/1.1 201 
+{"comentario":"Todo excelente, repetiría.","fecha":"2026-11-30","puntuacion":5,"reservaId":4,"tipoAutor":"Huesped"}
+## 2. POST /resenas sobre reserva 3 (Pendiente) -> 400 (trigger BEFORE la rechaza)
+HTTP/1.1 400 
+{"error":"No se puede calificar la reserva 3: su estado es \"Pendiente\" y debe ser \"Finalizada\""}
+## 3. GET /reservas/1/historial -> 200 (filas que escribió el trigger AFTER)
+HTTP/1.1 200 
+[{"id":1,"usuario_id":9,"reserva_id":1,"pago_id":null,"estado_anterior":"Pendiente","estado_nuevo":"Confirmada","fecha_hora":"2026-02-28T15:00:00.000Z"}]
+## 4. GET /reservas/9999/historial -> 404
+HTTP 404

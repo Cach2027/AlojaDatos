@@ -50,6 +50,15 @@ public class ReservaController {
                    .orElse(ResponseEntity.notFound().build());
     }
 
+    /** Historial de cambios de estado de una reserva (efecto del trigger AFTER). */
+    @GetMapping("/{id}/historial")
+    public ResponseEntity<List<Map<String, Object>>> historial(@PathVariable("id") int id) {
+        if (repo.findById(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(repo.historial(id));
+    }
+
     // ── PROCEDIMIENTOS (único camino para crear/cambiar estado) ─────────
 
     /** Cuerpo del POST /reservas/registrar (record: no es una tabla). */

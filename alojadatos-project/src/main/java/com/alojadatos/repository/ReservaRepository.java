@@ -47,6 +47,22 @@ public class ReservaRepository {
                    .findFirst();
     }
 
+    /**
+     * Filas de historial_estado de una reserva, de la más antigua a la más
+     * reciente. Son el efecto del trigger AFTER de auditoría. Se devuelven
+     * como mapas (columnas tal cual) porque es una consulta de solo lectura.
+     */
+    public List<Map<String, Object>> historial(int reservaId) {
+        return jdbc.queryForList(
+                """
+                SELECT id, usuario_id, reserva_id, pago_id,
+                       estado_anterior, estado_nuevo, fecha_hora
+                  FROM historial_estado
+                 WHERE reserva_id = ?
+                 ORDER BY fecha_hora, id
+                """, reservaId);
+    }
+
     // ── CREATE / UPDATE / DELETE directos: NO se exponen ──────────────
     // La reserva solo se crea y cambia de estado por procedimientos
     // (sp_registrar_reserva, sp_registrar_pago, sp_cancelar_reserva). Un

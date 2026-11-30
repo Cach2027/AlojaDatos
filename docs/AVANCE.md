@@ -3,7 +3,7 @@
 Proyecto final, Bases de Datos Avanzadas. Integrantes: Carlos Andrés Celis Herrera y
 Nicolás Romero Rodríguez.
 
-**Última acción / siguiente paso:** terminados los commits 1-8. Siguiente: commit 9 (POST /resenas y GET /reservas/{id}/historial).
+**Última acción / siguiente paso:** terminados los commits 1-9. Siguiente: commit 10 (CRUD de hoteles).
 de entorno).
 
 ## Entorno verificado
@@ -26,7 +26,7 @@ de entorno).
 - [x] 6. `fix(api): ManejadorErrores devuelve 409 por restricciones y 400 por RAISE EXCEPTION`
 - [x] 7. `feat(api): reservas de solo lectura y llamadas a sp_registrar_reserva, sp_registrar_pago y sp_cancelar_reserva`
 - [x] 8. `feat(api): POST /reservas/reservar-y-pagar como transacción única (R8)`
-- [ ] 9. `feat(api): POST /resenas y GET /reservas/{id}/historial`
+- [x] 9. `feat(api): POST /resenas y GET /reservas/{id}/historial`
 - [ ] 10. `feat(api): CRUD de hoteles`
 - [ ] 11. `feat(api): CRUD de metodos-pago`
 - [ ] 12. `feat(api): CRUD de comodidades`
