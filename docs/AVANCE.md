@@ -36,7 +36,7 @@ de entorno).
 - [x] 16. `feat(api): GET /reservas/detalle sobre la vista v_reservas_detalle`
 
 ### Fase 2 — Interfaz
-- [ ] 17. `feat(ui): página base y tabla de reservas desde la vista`
+- [x] 17. `feat(ui): página base y tabla de reservas desde la vista`
 - [ ] 18. `feat(ui): formulario de reservar y pagar que muestra el error exacto de la API`
 - [ ] 19. `feat(ui): buscador de habitaciones disponibles y cancelación de reserva`
 

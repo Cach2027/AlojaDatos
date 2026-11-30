@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlojaDatos — Reservas de hotel</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>AlojaDatos</h1>
+        <p>Plataforma de reservas de habitaciones de hotel</p>
+    </header>
+
+    <main>
+        <!-- 1. Tabla de reservas (vista v_reservas_detalle) -->
+        <section id="seccion-reservas">
+            <h2>Reservas</h2>
+            <button id="btn-refrescar" type="button">Refrescar</button>
+            <p id="reservas-mensaje" class="mensaje"></p>
+            <table id="tabla-reservas">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Huésped</th>
+                        <th>Hotel</th>
+                        <th>Ciudad</th>
+                        <th>Hab.</th>
+                        <th>Entrada</th>
+                        <th>Salida</th>
+                        <th>Noches</th>
+                        <th>Subtotal</th>
+                        <th>Estado</th>
+                        <th>Pago</th>
+                    </tr>
+                </thead>
+                <tbody><!-- lo llena app.js --></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

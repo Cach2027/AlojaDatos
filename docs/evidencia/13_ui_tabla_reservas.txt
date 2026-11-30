@@ -1,0 +1,8 @@
+# Evidencia: interfaz base y tabla de reservas (commit 17)
+# Fecha: Mon Nov 30 09:01:52 -05 2026
+## Recursos estáticos servidos por Spring (mismo origen):
+GET / (index.html)  -> 200 text/html
+GET /app.js         -> 200 text/javascript
+GET /estilos.css    -> 200 text/css
+## El origen de datos de la tabla (lo consume app.js con fetch):
+GET /reservas/detalle -> HTTP 200, 20 filas
