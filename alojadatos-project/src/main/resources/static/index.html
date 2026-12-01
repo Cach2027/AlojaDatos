@@ -13,9 +13,18 @@
     </header>
 
     <main>
-        <!-- 1. Tabla de reservas (vista v_reservas_detalle) -->
+        <!-- 1. Tabla de reservas (vista v_reservas_detalle + ?estado=) -->
         <section id="seccion-reservas">
             <h2>Reservas</h2>
+            <label>Estado
+                <select id="filtro-estado">
+                    <option value="">Todos</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Cancelada">Cancelada</option>
+                    <option value="Finalizada">Finalizada</option>
+                </select>
+            </label>
             <button id="btn-refrescar" type="button">Refrescar</button>
             <p id="reservas-mensaje" class="mensaje"></p>
             <table id="tabla-reservas">
@@ -91,19 +100,38 @@
             <table id="tabla-disponibles">
                 <thead>
                     <tr>
-                        <th>Hotel</th>
+                        <th>Hotel (ID — Nombre)</th>
                         <th>Ciudad</th>
                         <th>Hab.</th>
                         <th>Tipo</th>
                         <th>Capacidad</th>
                         <th>Precio base</th>
+                        <th>Acción</th>
                     </tr>
                 </thead>
                 <tbody><!-- lo llena app.js --></tbody>
             </table>
         </section>
 
-        <!-- 4. Cancelar una reserva -->
+        <!-- 4. Pagar una reserva existente -->
+        <section id="seccion-pagar">
+            <h2>Pagar reserva existente</h2>
+            <form id="form-pagar">
+                <label>Reserva (id)
+                    <input type="number" name="reservaId" required>
+                </label>
+                <label>Método de pago (id)
+                    <input type="number" name="metodoPagoId" value="1" required>
+                </label>
+                <label>Monto (COP)
+                    <input type="number" name="monto" min="1" step="0.01" required>
+                </label>
+                <button type="submit">Registrar pago</button>
+            </form>
+            <p id="pagar-mensaje" class="mensaje"></p>
+        </section>
+
+        <!-- 5. Cancelar una reserva -->
         <section id="seccion-cancelar">
             <h2>Cancelar una reserva</h2>
             <form id="form-cancelar">
@@ -116,6 +144,71 @@
                 <button type="submit">Cancelar</button>
             </form>
             <p id="cancelar-mensaje" class="mensaje"></p>
+        </section>
+
+        <!-- 6. Historial de cambios de estado de una reserva -->
+        <section id="seccion-historial">
+            <h2>Historial de reserva</h2>
+            <form id="form-historial">
+                <label>Reserva (id)
+                    <input type="number" name="reservaId" required>
+                </label>
+                <button type="submit">Ver historial</button>
+            </form>
+            <p id="historial-mensaje" class="mensaje"></p>
+            <table id="tabla-historial">
+                <thead>
+                    <tr>
+                        <th>Estado anterior</th>
+                        <th>Estado nuevo</th>
+                        <th>Usuario (id)</th>
+                        <th>Fecha y hora</th>
+                    </tr>
+                </thead>
+                <tbody><!-- lo llena app.js --></tbody>
+            </table>
+        </section>
+
+        <!-- 7. Bloquear fechas de habitación (anfitrión) -->
+        <section id="seccion-bloquear">
+            <h2>Bloquear fechas de habitación</h2>
+            <form id="form-bloquear">
+                <label>Anfitrión (id)
+                    <input type="number" name="anfitrionId" required>
+                </label>
+                <label>Hotel (id)
+                    <input type="number" name="hotelId" required>
+                </label>
+                <label>Número de habitación
+                    <input type="number" name="numeroHabitacion" required>
+                </label>
+                <label>Fecha de inicio
+                    <input type="date" name="fechaInicio" required>
+                </label>
+                <label>Fecha de fin
+                    <input type="date" name="fechaFin" required>
+                </label>
+                <label>Motivo
+                    <input type="text" name="motivo" required>
+                </label>
+                <button type="submit">Bloquear fechas</button>
+            </form>
+            <p id="bloquear-mensaje" class="mensaje"></p>
+        </section>
+
+        <!-- 8. Liquidar comisión de reserva finalizada -->
+        <section id="seccion-comision">
+            <h2>Liquidar comisión</h2>
+            <form id="form-comision">
+                <label>Reserva (id)
+                    <input type="number" name="reservaId" required>
+                </label>
+                <label>Porcentaje (%)
+                    <input type="number" name="porcentaje" value="10" min="0.01" max="100" step="0.01">
+                </label>
+                <button type="submit">Liquidar comisión</button>
+            </form>
+            <p id="comision-mensaje" class="mensaje"></p>
         </section>
     </main>
 
