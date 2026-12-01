@@ -195,64 +195,10 @@ El cuerpo de error siempre es `{"error": "<mensaje>"}`.
 
 El modelo completo (las 21 tablas) está en
 [`docs/03_modelo_er.md`](docs/03_modelo_er.md) y el diagrama Chen del grupo en
-`docs/img/er.png`. Este es el núcleo alrededor del hotel:
+`docs/img/E_R.png`. Este es el núcleo alrededor del hotel:
+![Entidad-Relación](docs/img/E_R.png)
 
-```mermaid
-erDiagram
-    USUARIO ||--o| ANFITRION : "es"
-    USUARIO ||--o| HUESPED : "es"
-    USUARIO ||--o| INSPECTOR : "es"
-    ANFITRION ||--o{ HOTEL : "administra"
-    INSPECTOR |o--o{ HOTEL : "certifica"
-    HOTEL ||--o{ HABITACION : "tiene"
-    HABITACION ||--o{ TARIFA : "cobra"
-    HABITACION ||--o{ BLOQUEO_CALENDARIO : "se bloquea"
-    HABITACION }o--o{ COMODIDADES : "ofrece"
-    HUESPED ||--o{ RESERVA : "realiza"
-    RESERVA ||--|{ INCLUYE : "contiene"
-    HABITACION ||--o{ INCLUYE : "se reserva en"
-    RESERVA ||--o{ PAGO : "se paga con"
-    METODO_PAGO ||--o{ PAGO : "usa"
-    PAGO ||--o| REEMBOLSO : "puede generar"
-    RESERVA ||--o| COMISION : "genera"
-    RESERVA ||--o{ RESENA : "recibe"
-    RESERVA ||--o{ TICKET : "puede tener"
-    SOPORTE |o--o{ TICKET : "atiende"
-    RESERVA ||--o{ HISTORIAL_ESTADO : "audita"
-    PAGO ||--o{ HISTORIAL_ESTADO : "audita"
 
-    HOTEL {
-        int id PK
-        int anfitrion_id FK
-        int inspector_id FK
-        string nombre
-        string ciudad
-        string estado
-        string certificado
-    }
-    HABITACION {
-        int hotel_id PK
-        int numero_habitacion PK
-        string tipo
-        int capacidad
-        decimal precio_base
-        string estado
-    }
-    RESERVA {
-        int id PK
-        int huesped_id FK
-        date fecha_inicio
-        date fecha_fin
-        string estado
-    }
-    PAGO {
-        int id PK
-        int reserva_id FK
-        int metodo_pago_id FK
-        decimal monto
-        string estado
-    }
-```
 
 ### Ciclo de vida de una reserva
 
