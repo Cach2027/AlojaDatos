@@ -1,16 +1,10 @@
 # Descripción del proyecto — AlojaDatos
 
-> Borrador para que **Nicolás** lo revise y lo reescriba con sus palabras
-> (commit [HUMANO-Nicolás]). Máximo 1 página.
 
 ## Problema
 
-Reservar una habitación de hotel por internet implica coordinar varias cosas a
-la vez: que la habitación esté libre en esas fechas, que el pago se procese, y
-que no se reserve dos veces la misma habitación cuando dos personas intentan al
-mismo tiempo. AlojaDatos resuelve esto como un agregador: concentra varios
-hoteles y sus habitaciones, y garantiza que una reserva y su pago se registren
-de forma atómica (o los dos, o ninguno).
+El sector de hospedaje enfrenta grandes desafíos en campos como la gestión eficiente de inventarios de propiedades, disponibilidad en tiempo real, manejo de reservas además de facturación y evaluación de servicios, pues resulta primordial fundamental que se tenga integridad y concurrencia en los datos. La falta de sistemas centralizados con lógica transaccional rigurosa causa problemas recurrentes como sobre-reservas, inconsistencias en tarifas aplicadas, liquidaciones erróneas de comisiones para anfitriones y pérdidas de trazabilidad en la atención de peticiones, quejas reclamos, sugerencias, denuncias y cancelaciones. Especialmente en esta industria que aún en la actualidad depende mucho del manejo de datos a través de registros físicos.
+
 
 ## Usuarios
 
