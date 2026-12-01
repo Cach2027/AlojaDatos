@@ -196,7 +196,7 @@ El cuerpo de error siempre es `{"error": "<mensaje>"}`.
 El modelo completo (las 21 tablas) está en
 [`docs/03_modelo_er.md`](docs/03_modelo_er.md) y el diagrama Chen del grupo en
 `docs/img/E_R.png`. Este es el núcleo alrededor del hotel:
-(docs/img/E_R.png)
+![Entidad-Relación](docs/img/E_R.png)
 
 
 
