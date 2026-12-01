@@ -142,12 +142,11 @@ si un id no existe. El cuerpo de error es `{"error": "<mensaje>"}`.
   activos sin certificado. Se documenta como limitación consciente; un CHECK
   los rechazaría y rompería los datos de ejemplo.
 
-## Integrantes y roles
+## Integrantes
 
-> Pendiente de completar por el equipo con nombres completos y roles.
 
-- Carlos Andrés Celis Herrera — <rol>
-- Nicolás Romero Rodríguez — <rol>
+- Carlos Andrés Celis Herrera — 20222020051 - Desarrollo y documentación
+- Nicolás Romero Rodríguez — 20222020023 - Desarrollo y documentación
 
 Universidad Distrital Francisco José de Caldas · Ingeniería de Sistemas ·
 Bases de Datos Avanzadas.
